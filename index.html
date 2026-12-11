@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="林小满的示例作品集：用设计和代码记录日常。">
+  <title>林小满｜个人作品集</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ef;
+      --ink: #1a2522;
+      --muted: #495951;
+      --line: #d6ded6;
+      --green: #285845;
+      --lime: #dcf4a4;
+      font-family: system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.22; }
+    a { color: var(--green); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    [id] { scroll-margin-top: 1.5rem; }
+
+    .wrap { width: min(70rem, 100% - 2rem); margin-inline: auto; }
+    .site-nav, footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .25rem 1rem;
+      padding-block: .75rem;
+    }
+    .nav-links { display: flex; gap: 1rem; }
+    .site-nav a, footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: .9rem;
+    }
+    .brand { font-weight: 750; color: var(--ink); text-decoration: none; }
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      top: .5rem;
+      left: .5rem;
+      padding: .5rem .75rem;
+      background: white;
+    }
+    .skip-link:not(:focus) { clip-path: inset(50%); }
+
+    .hero {
+      padding: clamp(1.5rem, 6vw, 4.5rem);
+      border-radius: 1.5rem;
+      color: #fff;
+      background: radial-gradient(ellipse at right bottom, #386151, #18352c 70%);
+    }
+    .kicker {
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      color: var(--green);
+    }
+    .hero .kicker { color: var(--lime); }
+    h1 { font-size: clamp(2rem, 6vw, 4.5rem); margin-block: .85rem 1rem; }
+    .intro { color: #e1ece6; max-width: 31rem; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1.5rem;
+      padding-inline: 1rem;
+      border-radius: 2rem;
+      color: #192c24;
+      background: var(--lime);
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .cta:hover { text-decoration: underline; }
+    .cta:focus-visible { outline-color: white; }
+
+    .section { margin-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .section > p { margin-block: .6rem 1.25rem; color: var(--muted); }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.35rem); }
+    .grid { display: grid; gap: 1rem; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .95rem .95rem 0 0;
+    }
+    .card-content {
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+    .card-content p:not(.kicker), .project p { color: var(--muted); }
+    .card-content a {
+      display: inline-flex;
+      align-items: center;
+      gap: .45em;
+      min-height: 44px;
+      margin-top: auto;
+      font-weight: 700;
+    }
+    .project { padding: 1.35rem .75rem; border-bottom: 1px solid var(--line); }
+    .project:target { background: #e8f1e1; border-radius: .6rem; }
+    .project p { margin-top: .55rem; max-width: 40rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+    @media (min-width: 48rem) {
+      .wrap { width: min(70rem, 100% - 4rem); }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="wrap">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="brand" href="#top">林小满 · 作品集</a>
+      <div class="nav-links">
+        <a href="#about">关于我</a>
+        <a href="#work">作品</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero" id="about" aria-labelledby="intro-title">
+      <p class="kicker" lang="en">DESIGN &amp; CODE</p>
+      <h1 id="intro-title">你好，我是林小满。</h1>
+      <p class="intro">我喜欢用设计和代码记录日常：画一张散步地图，给植物做一本手账，也给读过的书找个位置。</p>
+      <a class="cta" href="#work">查看精选作品 <span aria-hidden="true">&nbsp;↓</span></a>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">精选作品</h2>
+      <p>三项示例作品，从一个小问题开始。</p>
+      <div class="grid">
+        <article class="card">
+          <img width="480" height="300" alt="米色街区地图上，一条橙色路线连接三个停留点" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23f3d7ad'/%3E%3Crect x='46' y='34' width='388' height='232' rx='20' fill='%23f9ead3'/%3E%3Cpath d='M88 34v232M183 34v232M311 34v232M394 34v232M46 87h388M46 153h388M46 220h388' stroke='%23c7aa80' stroke-width='4'/%3E%3Cpath d='M-20 218C81 139 120 210 187 286C243 350 381 239 503 244' fill='none' stroke='%238cb1ab' stroke-width='26'/%3E%3Cpath d='M91 153h92V87h128v133h83' fill='none' stroke='%23bc4927' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg fill='%23bc4927'%3E%3Ccircle cx='91' cy='153' r='11'/%3E%3Ccircle cx='311' cy='87' r='11'/%3E%3Ccircle cx='394' cy='220' r='11'/%3E%3C/g%3E%3C/svg%3E">
+          <div class="card-content">
+            <p class="kicker">01 / 信息设计</p>
+            <h3>街角散步地图</h3>
+            <p>把一条 30 分钟的社区散步路线画成可随身查看的小地图。</p>
+            <a href="#walk" aria-label="查看街角散步地图的作品说明">查看作品说明 <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <img width="480" height="300" alt="浅绿色手账卡片上绘着一盆植物和三行养护记录" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23c9dfbb'/%3E%3Crect x='78' y='40' width='324' height='220' rx='23' fill='%23f1f5e6'/%3E%3Cpath d='M173 188v-62m0 39c-7-30-33-43-50-36 3 22 22 37 50 36zm0-22c6-25 27-39 49-36-8 24-24 38-49 36z' fill='%23477a54' stroke='%23477a54' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M136 184h74l-11 39h-52z' fill='%23bf7659'/%3E%3Cpath d='M255 113h101m-101 40h79m-79 40h92' stroke='%23788e70' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+          <div class="card-content">
+            <p class="kicker">02 / 视觉设计</p>
+            <h3>阳台植物手账</h3>
+            <p>用一张卡片记录浇水、换盆和新叶，让养护变化一目了然。</p>
+            <a href="#plants" aria-label="查看阳台植物手账的作品说明">查看作品说明 <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <img width="480" height="300" alt="深蓝书架上排列着三本颜色不同的书" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23ced9ed'/%3E%3Crect x='56' y='43' width='368' height='214' rx='24' fill='%23314260'/%3E%3Crect x='114' y='92' width='68' height='132' rx='5' fill='%23f3ca8e'/%3E%3Crect x='192' y='75' width='76' height='149' rx='5' fill='%23a9c7c3'/%3E%3Cpath d='m301 92 61 16-33 116h-66z' fill='%23d89d9a'/%3E%3Cpath d='M105 224h266M129 118h38m-38 18h25m54-33h44m-44 18h32m70 4 32 8' stroke='%23f5f4ef' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+          <div class="card-content">
+            <p class="kicker">03 / 网页制作</p>
+            <h3>周末阅读书架</h3>
+            <p>在一页网页里整理书目、阅读状态和随手摘录。</p>
+            <a href="#books" aria-label="查看周末阅读书架的作品说明">查看作品说明 <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="notes-title">
+      <h2 id="notes-title">作品说明</h2>
+      <article class="project" id="walk" tabindex="-1">
+        <h3>街角散步地图</h3>
+        <p>用一条高对比路线突出方向，只保留三个停留点：面包店、口袋公园和河边长椅。不必放大地图，也能看出下一站在哪个街口。</p>
+      </article>
+      <article class="project" id="plants" tabindex="-1">
+        <h3>阳台植物手账</h3>
+        <p>每盆植物一张卡，固定显示最近浇水日期、光照位置和新叶记录。颜色用来区分植物，关键记录也保留文字。</p>
+      </article>
+      <article class="project" id="books" tabindex="-1">
+        <h3>周末阅读书架</h3>
+        <p>把书分成「想读」「在读」「读完」三组，每本书只留一句阅读笔记。在手机上也能按顺序浏览书名和笔记。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>林小满 · 示例作品集</p>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+</body>
+</html>
